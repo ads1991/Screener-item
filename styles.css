@@ -1,0 +1,68 @@
+/* Styles for converted values on Screener.in */
+
+.converted-value {
+  display: inline-block;
+  position: relative;
+}
+
+.usd-value {
+  color: #2e7d32;
+  font-weight: 600;
+  font-size: 0.9em;
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 6px;
+  background-color: #e8f5e9;
+  border-radius: 4px;
+  border: 1px solid #c8e6c9;
+}
+
+/* Tooltip styling for original values */
+.converted-value[title]:hover::after {
+  content: attr(title);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  background-color: #333;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  border-radius: 4px;
+  z-index: 1000;
+  margin-bottom: 5px;
+}
+
+.converted-value[title]:hover::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #333;
+  z-index: 1000;
+}
+
+/* Style for table cells with conversions */
+table .converted-value {
+  display: block;
+  text-align: inherit;
+}
+
+table .usd-value {
+  display: block;
+  margin-left: 0;
+  margin-top: 4px;
+  font-size: 0.85em;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .usd-value {
+    background-color: #1b5e20;
+    color: #a5d6a7;
+    border-color: #2e7d32;
+  }
+}
